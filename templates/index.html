@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart disease prediction system</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+    <h1>Heart disease Prediction System</h1>
+    <p>Enter the details below to predict the risk of heart disease.</p>
+    <div>
+        <form action="/predict" method="Post">
+            <div>
+                <label for="male">Enter Gender</label>
+                <select id="male" name="gender">
+                    <option value="male">male</option>
+                    <option value="female">female</option>
+                </select>
+            </div>
+            <br>
+            <div>
+                <label for="age">Enter Age</label>
+                <input type="number" id="age" name="age">
+            </div>
+            <br>
+            <div>
+                <label for="currentSmoker">Are you a current smoker?</label>
+                <select id="currentSmoker" name="currentSmoker">
+                    <option value="yes">yes</option>
+                    <option value="no">no</option>
+                </select>
+            </div>
+            <br>
+            <div>
+                <label for="cigsPerDay">Cigarettes per day</label>
+                <input type="number" id="cigsperday" name="cigsPerDay">
+            </div>
+            <br>
+            <div>
+                <label for="BPMeds">Are you on a blood pressure medications</label>
+                <select id="BPMeds" name="BPMeds">
+                    <option value="yes">yes</option>
+                    <option value="no">no</option>
+                </select>
+            </div>
+            <br>
+            <div>
+                <label for="prevalentStroke">Have you had a stroke?</label>
+                <select id="prevalentStroke" name="prevalentStroke">
+                    <option value="yes">yes</option>
+                    <option value="no">no</option>
+                </select>
+            </div>
+            <br>
+            <div>
+                <label for="prevalentHyp">Do you have a hypertension ?</label>
+                <select id="prevalentHyp" name="prevalentHyp">
+                    <option value="yes">yes</option>
+                    <option value="no">no</option>
+                </select>
+            </div>
+            <br>
+            <div>
+                <label for="diabetes">Do you have diabetes ?</label>
+                <select id="diabetes" name="diabetes">
+                    <option value="yes">yes</option>
+                    <option value="no">no</option>
+                </select>
+            </div>
+            <br>
+            <div>
+                <label for="totChol">Enter Total Cholesterol</label>
+                <input type="number" id="totChol" name="totChol">
+            </div>
+            <br>
+            <div>
+                <label for="sysBP">Enter Systolic Blood Pressure</label>
+                <input type="number" id="sysBP" name="sysBP">
+            </div>
+            <br>
+            <div>
+                <label for="diaBP">Enter Diastolic Blood Pressure</label>
+                <input type="number" id="diaBP" name="diaBP">
+            </div>
+            <br>
+            <div>
+                <label for="BMI">Enter Body Mass Index(BMI)</label>
+                <input type="number" id="BMI" name="BMI">
+            </div>
+            <br>
+            <div>
+                <label for="heartRate">Enter Heart Rate</label>
+                <input type="number" id="heartRate" name="heartRate">
+            </div>
+            <br>
+            <div>
+                <label for="glucose">Enter Glucose Level</label>
+                <input type="number" id="glucose" name="glucose">
+            </div>
+            <br>
+            <button type="submit">Predict disease</button>
+
+        </form>
+
+        {% if prediction_text %}
+        <div class="result">
+            <h2>🎯 Prediction Result:</h2>
+            <p style="font-size: 18px; font-weight: bold;">{{ prediction_text }}</p>
+        </div>
+        {% endif %}
+
+
+    </div>
+
+</body>
+
+</html>
